@@ -1,0 +1,245 @@
+/******************************************************************************
+
+                              Online C++ Compiler.
+               Code, Compile, Run and Debug C++ program online.
+Write your code in this editor and press "Run" button to compile and execute it.
+
+*******************************************************************************/
+
+#include <iostream>
+#include <cmath>
+#include <cctype>
+#include <string>
+#include <vector>
+using namespace std;
+
+//Question 1:
+
+void giveAreaCircum(double radius) {
+	cout << "Area: " << 3.14 * pow(radius, 2) << endl;
+	cout << "Circumference: " << 2 * 3.14 * radius;
+}
+
+// Question 2:
+
+void usableAmenities(string citizenship, int age) {
+	if (citizenship == "American" && age >= 21) {
+		cout << "All amenities + casino" << endl;
+	}
+	else if (citizenship == "American" && age < 21 && age > 17) {
+		cout << "Amenities except casino" << endl;
+	}
+	else if (citizenship == "Non-American" && age >= 21) {
+		cout << "All amenities + casino + $15 fee" << endl;
+	}
+	else if (citizenship == "Non-American" && age < 21 && age > 17) {
+		cout << "Amenities except casino" << endl;
+	}
+	else if (age < 18) {
+		cout << "Not allowed into resort" << endl;
+	}
+	else {
+		cout << "Unknown input" << endl;
+	}
+}
+
+//Question 3:
+
+void matchingNames(vector<string>& petName, string& testName) {
+	int matchAmount = 0;
+	for (string& str : petName) {
+		for (char& c : str) {
+			c = tolower(static_cast<unsigned char>(c));
+		}
+	}
+	for (char& c : testName) {
+		c = tolower(static_cast<unsigned char>(c));
+	}
+	for (int i = 0; i < petName.size(); i++) {
+		if (petName.at(i) == testName) {
+			matchAmount += 1;
+		}
+	}
+	cout << "Number of matches: " << matchAmount;
+}
+
+//Question 4:
+void fitsWithinCircle(float width, float height, float radius) {
+	float diagonal = sqrt(pow(width, 2) + pow(height, 2));
+	float diameter = radius * 2;
+
+	if (diagonal <= diameter) {
+		cout << "The rectangle fits inside the circle" << endl;
+	}
+	else {
+		cout << "The rectangle does not fit inside the circle" << endl;
+	}
+}
+
+//Question 5:
+void hourToSeconds(float hours) {
+	float seconds = hours * 60 * 60;
+	int roundedSec = round(seconds);
+	cout << "The hours in seconds is: " << roundedSec << endl;
+}
+
+//Question 6:
+void createTriangle() {
+	int height;
+
+	cin >> height;
+
+	for (int i = 1; i < height + 1; i++) {
+		for (int j = height; j > i; j--) {
+		    cout << ". ";
+		}
+		for (int k = 0; k < i; k++) {
+			cout << "* ";
+		}
+		cout << endl;
+	}
+}
+
+// Question 7:
+void createPoint() {
+    int width;
+
+	cin >> width;
+	
+	for (int i = 1; i < width + 1; i++) {
+	    for (int j = width; j > i; j--) {
+		    cout << ". ";
+		}
+		for (int k = 0; k < i; k++) {
+			cout << "* ";
+		}
+		
+		cout << endl;
+	}
+	for (int i = 1; i < width + 1; i++) {
+		for (int k = 0; k < i; k++) {
+			cout << ". ";
+		}
+		for (int j = width; j > i; j--) {
+		    cout << "* ";
+		}
+		cout << endl;
+	}
+	
+// 	for (int i = 1; i < width + 1; i++) {
+// 	    cout << "* ";
+// 	}
+	    
+	}
+
+//Question 8:
+float temperatureCalcs(vector<float>& readings) {
+    float highestTemp = 0.0;
+    float lowestTemp = 1000.0;
+    float averageTemp = 0.0;
+    
+    for (int i = 0; i < readings.size(); i++) {
+        if (highestTemp < readings.at(i)) {
+            highestTemp = readings.at(i);
+        }
+    }
+    for (int i = 0; i < readings.size(); i++) {
+        if (lowestTemp > readings.at(i)) {
+            lowestTemp = readings.at(i);
+        }
+    }
+    for (int i = 0; i < readings.size(); i++) {
+        averageTemp += readings.at(i);
+    }
+    averageTemp /= readings.size();
+    
+    cout << "Highest: " << highestTemp << endl;
+    cout << "Lowest: " << lowestTemp << endl;
+    cout << "average: " << averageTemp << endl;
+    return averageTemp;
+}
+
+//Question 9
+void decToBinary(int number) {
+    int binary[32];
+    int i = 0;
+    
+    while (number > 0) {
+        binary[i] = number % 2;
+        number /= 2;
+        i++;
+    }
+    for (int j = i - 1; j >= 0; j--) {
+        cout << binary[j];
+    }
+    
+}
+
+//Question 10
+void swapValues (int& num1, int& num2) {
+    int temp = num1;
+    num1 = num2;
+    num2 = temp;
+}
+
+int main()
+{
+	//Question 1 Test
+	giveAreaCircum(5);
+	cout << endl;
+	cout << endl;
+
+	//Question 2 Test
+	usableAmenities("American", 21);
+	usableAmenities("American", 19);
+	usableAmenities("Non-American", 21);
+	usableAmenities("Non-American", 19);
+	usableAmenities("American", 17);
+	usableAmenities("Americ", 21);
+	cout << endl;
+
+	//Question 3 Test
+	vector<string> petNames = {"Gasper", "Topaz", "Buddy", "BuDDy"};
+	string test = "bUddy";
+	matchingNames(petNames, test);
+	cout << endl;
+	cout << endl;
+
+	//Question 4 test
+	fitsWithinCircle(7, 3, 2.37);
+	fitsWithinCircle(7, 3, 8.37);
+	cout << endl;
+
+	//Question 5 test
+	hourToSeconds(7.7);
+	cout << endl;
+	
+// 	//Question 6 test
+	cout << "Input an integer: ";
+	createTriangle();
+	cout << endl;
+	
+	//Question 7 test
+	cout << "Input an integer: ";
+	createPoint();
+	cout << endl;
+
+    // //Question 8 Test
+    vector<float> temperatures = {73.5, 68.0, 70.2, 75.1, 71.3};
+    temperatureCalcs(temperatures);
+    cout << endl;
+    
+    // //Question 9 Test
+    decToBinary(29);
+    cout << endl;
+    cout << endl;
+    
+    // //Question 10 Test
+    int num1 = 12;
+    int num2 = 17;
+    swapValues(num1, num2);
+    cout << "Number 1: " << num1 << endl << "Number 2: " << num2 << endl;
+    
+
+	return 0;
+}
